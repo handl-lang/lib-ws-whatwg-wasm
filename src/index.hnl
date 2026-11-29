@@ -10,8 +10,12 @@
 --- ws_whatwg_wasm.send -- send a message on a connection.
 --- ws_whatwg_wasm.recv -- receive the next message on a connection, or null if empty.
 --- ws_whatwg_wasm.close -- close a connection.
-cap "ws_whatwg_wasm.ws_whatwg_wasm"
-cap "ws_whatwg_wasm.connect"
-cap "ws_whatwg_wasm.send"
-cap "ws_whatwg_wasm.recv"
-cap "ws_whatwg_wasm.close"
+---
+--- P-015: the `cap` decls are now body-less `export` sig decls — the
+--- contract-only form; the loader derives `ws_whatwg_wasm.<name>` caps.
+--- `Value` is the honest top type — the wasm/JS host supplies the impls.
+export ws_whatwg_wasm: Value
+export connect: Value
+export send: Value
+export recv: Value
+export close: Value
